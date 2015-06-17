@@ -19,3 +19,17 @@ class UpperCamelCase {
          void dummyMethod();
 };
 ```
+
+### Constants and enums
+Both follow the same convention which is UpperCamelCase. 
+```cpp
+// UpperCamelCase
+const int Random = 4;
+const int AnswerToEverything = 42;
+
+// Enums UpperCamelCase and its fields with UpperCamelCase
+enum Enumeration {
+     Mornings,
+     Everywhere
+};
+```
