@@ -72,11 +72,38 @@ typedef std::function<void()> Action;
 
 ## C# 
 ### Classes
+All classes should be written with UpperCamelCase.
 ```cs
+class Example
+{
+}
 ```
 
 ### Getters and setters
+No getters or setters should be used, but if you have to (for example references) then it should use this format. Getters and setters are replaced with properties. 
 ```cs
+class Example 
+{
+    public string GetValue()
+    { 
+        // ....    
+    }
+    public void SetValue(ref string value) 
+    {
+       // ...
+    }
+}
+```
+Properties should be written with UpperCamelCase. 
+```cs
+class Example
+{
+     public string Value
+     {
+         get;
+         set;
+     }
+}
 ```
 
 ### Constants and enums
@@ -94,5 +121,9 @@ enum Enumeration {
 ```
 
 ### Namespaces
+Every namespace should be written with UpperCamelCase and separated by colon. 
 ```cs
+namespace SaNi.Graphics.GraphicsDevice {
+    // .....
+}
 ```
