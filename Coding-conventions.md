@@ -1,5 +1,12 @@
 You should follow these conventions. This page contains only C++ and C# conventions. 
 
+# Table of contents
+* [C++][cpp]
+* [C#][csharp]
+
+[cpp]: https://github.com/Voidbab/SaNi/wiki/Coding-conventions#c-conventions
+[csharp]: https://github.com/Voidbab/SaNi/wiki/Coding-conventions#c
+
 ## C++ Conventions
 
 ### Classes
@@ -69,6 +76,8 @@ All type definitions should be written with UpperCamelCase.
 typedef std::string String;
 typedef std::function<void()> Action;
 ```
+
+***
 
 ## C# 
 ### Classes
