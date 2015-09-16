@@ -1,0 +1,124 @@
+Contains information about the cvar system of the engine.
+
+# Table of contents
+* [Files][files]
+* [Types][types]
+* [Variables][variables]
+* [Comments][comments]
+* [Keywords][keywords]
+* [Include][include]
+* [Require][require]
+
+[files]:
+[types]:
+[variables]:
+[comments]:
+[keywords]:
+[include]:
+[require]:
+
+## Files
+When the engine is started, the cvar system starts to look for *.cfg files inside
+the engines "configuration" folder, this folder is located in the root of the engine.
+User can create folder inside the configuration folder and put .cfg files inside them, 
+the system will find them with no problems. 
+
+The engine will look for engine.cfg first, that contains the engines startup configuration.
+After that, autoexec.cfg will be looked up, this file can contain game specific configuration data.
+After these files are found, it will start looking for other .cfg files.
+
+## Types
+The configuration system supports the following types:
+* Strings
+* 32-bit integers
+* 32-bit floating point numbers
+* 64-bit floating point numbers
+
+Variables surrounded by quotes are handled as strings.
+Variables with only numbers in them are handled as integers or bools.
+Variables with numbers with ending with "f" are handled as 32-bit floating point numbers.
+Variables with numbers with them and a decimal part with no "f" ending are handled as 64-bit floating point numbers.
+
+## Variables
+Variables can be declared with given syntax:
+```cpp
+[var_name] value
+```
+
+You can declare variables inside configuration files as follows:
+```cpp
+my_custom_var 10
+```
+
+Following rules apply for variable declarations:
+* Names can't contain white space
+* Second declaration of same variable will override the old value
+* Types are resolved from the value
+* Value must be assigned to variable when declaring
+* Name can't be a keyword
+
+## Comments
+For commenting your configuration, you can use C-style single line comments.
+Example comment:
+```cpp
+// Example comment.
+my_string_var "str"
+my_int_var    10
+my_32_fp      32.0f  // Another comment.
+```
+
+## Keywords
+The configuration language supports few keywords. These are:
+* include
+* require
+
+## Include
+The include keyword copies the contents of a given file to the location of the word.
+You can specify a file name or a path to the file. Files will always be looked from
+the configuration folder of the engine. Includes must contain the file ending of the 
+file required.
+
+Example include:
+```cpp
+// Copies the contents of "myconfig.cfg" to this location.
+include "myconfig.cfg" 
+// Copies the contents of file "myconfig.cfg" located inside "myconfigs" folder to this location.
+include "myconfigs/myconfig.cfg"
+```
+
+## Require
+Require keyword is used to give variables a set or rules. These rules are basic conditionals.
+Declarations surrounded by a require block can't be modified unless the condition returns true.
+User can chain many conditionals using the and (&&) operator and the or (||) operators.
+
+Require can understand the following conditionals:
+* < 
+* >
+* <=
+* >=
+* ==
+* !=
+
+If the require only contains a variable name, the variable will be handled as a bool.
+
+Example uses of require:
+```cpp
+my_var 10
+
+// Handled as a bool. Returns true.
+require (my_var)
+    // User can access this as my_var != 0.
+    my_bool_locked_var 128
+require
+
+require (my_var < 10) 
+   // Re-declaration of my_var during the "compilation" time.
+   // This can be hazardous since the user can't access 
+   // my_var anymore.
+   my_var 11
+require
+
+require (my_var == 11) 
+   my_locked_var "I can't be modified until my_var equals 11!"
+require
+```
