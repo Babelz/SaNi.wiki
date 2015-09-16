@@ -9,13 +9,13 @@ Contains information about the cvar system of the engine.
 * [Include][include]
 * [Require][require]
 
-[files]:
-[types]:
-[variables]:
-[comments]:
-[keywords]:
-[include]:
-[require]:
+[files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
+[types]: https://github.com/Babelz/SaNi/wiki/CVar-system#types
+[variables]: https://github.com/Babelz/SaNi/wiki/CVar-system#variables
+[comments]: https://github.com/Babelz/SaNi/wiki/CVar-system#comments
+[keywords]: https://github.com/Babelz/SaNi/wiki/CVar-system#keywords
+[include]: https://github.com/Babelz/SaNi/wiki/CVar-system#include
+[require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 
 ## Files
 When the engine is started, the cvar system starts to look for *.cfg files inside
