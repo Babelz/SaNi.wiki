@@ -6,7 +6,6 @@ Contains information about the cvar system of the engine.
 * [Variables][variables]
 * [Comments][comments]
 * [Keywords][keywords]
-* [Include][include]
 * [Require][require]
 
 [files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
@@ -14,7 +13,6 @@ Contains information about the cvar system of the engine.
 [variables]: https://github.com/Babelz/SaNi/wiki/CVar-system#variables
 [comments]: https://github.com/Babelz/SaNi/wiki/CVar-system#comments
 [keywords]: https://github.com/Babelz/SaNi/wiki/CVar-system#keywords
-[include]: https://github.com/Babelz/SaNi/wiki/CVar-system#include
 [require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 
 ## Files
@@ -68,23 +66,11 @@ my_32_fp      32.0f  // Another comment.
 ```
 
 ## Keywords
-The configuration language supports few keywords. These are:
-* include
+The configuration language supports one keyword. This is:
 * require
 
 ## Include
-The include keyword copies the contents of a given file to the location of the word.
-You can specify a file name or a path to the file. Files will always be looked from
-the configuration folder of the engine. Includes must contain the file ending of the 
-file required.
-
-Example include:
-```cpp
-// Copies the contents of "myconfig.cfg" to this location.
-include "myconfig.cfg" 
-// Copies the contents of file "myconfig.cfg" located inside "myconfigs" folder to this location.
-include "myconfigs/myconfig.cfg"
-```
+This keyword was removed, since all the cvar variables live in global scope.
 
 ## Require
 Require keyword is used to give variables a set or rules. These rules are basic conditionals.
