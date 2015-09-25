@@ -7,6 +7,7 @@ Contains information about the cvar system of the engine.
 * [Comments][comments]
 * [Keywords][keywords]
 * [Require][require]
+* [Message][message]
 
 [files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
 [types]: https://github.com/Babelz/SaNi/wiki/CVar-system#types
@@ -66,8 +67,9 @@ my_32_fp      32.0f  // Another comment.
 ```
 
 ## Keywords
-The configuration language supports one keyword. This is:
+The configuration language supports two keywords. These are:
 * require
+* message
 
 ## Include
 This keyword was removed, since all the cvar variables live in global scope.
@@ -106,5 +108,13 @@ require
 
 require (my_var == 11) 
    my_locked_var "I can't be modified until my_var equals 11!"
+require
+```
+## Message
+Message keyword can be used at the very start of any require block. If a cvar in this given block is being locked by a requirement statement, this message will be shown to the user.
+
+´´´cpp
+require (sv_cheats)
+   message("Requires sv_cheats to be one (1).")
 require
 ```
