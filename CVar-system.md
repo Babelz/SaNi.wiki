@@ -116,6 +116,8 @@ Message keyword can be used at the very start of any require block. If a cvar in
 
 ```cpp
 require (sv_cheats)
-   message("Requires sv_cheats 1")
+   message(Requires sv_cheats 1)
 require
 ```
+
+No string quotes are needed. Everything inside the parenthesis will be treated as a string. 
