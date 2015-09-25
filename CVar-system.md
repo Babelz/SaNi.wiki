@@ -114,7 +114,7 @@ require
 ## Message
 Message keyword can be used at the very start of any require block. If a cvar in this given block is being locked by a requirement statement, this message will be shown to the user.
 
-´´´cpp
+```cpp
 require (sv_cheats)
    message("Requires sv_cheats to be one (1).")
 require
