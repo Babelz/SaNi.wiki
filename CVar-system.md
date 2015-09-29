@@ -111,6 +111,11 @@ require (my_var == 11)
    my_locked_var "I can't be modified until my_var equals 11!"
 require
 ```
+
+At the current state of the system, require statements only work with one operator. Support for multiple 
+operators will be added in the future. The system itself already has support for this feature, but the 
+validation process is missing.
+
 ## Message
 Message keyword can be used at the very start of any require block. If a cvar in this given block is being locked by a requirement statement, this message will be shown to the user.
 
