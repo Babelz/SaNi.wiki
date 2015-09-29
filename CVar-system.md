@@ -8,6 +8,7 @@ Contains information about the cvar system of the engine.
 * [Keywords][keywords]
 * [Require][require]
 * [Message][message]
+* [Compiler error handling][compiler error handling]
 
 [files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
 [types]: https://github.com/Babelz/SaNi/wiki/CVar-system#types
@@ -126,3 +127,6 @@ require
 ```
 
 No string quotes are needed. Everything inside the parenthesis will be treated as a string. 
+
+## Compiler error handling
+The compiler has 3 layers where it looks for errors. The tokenizer looks for basic syntax errors, while the parser looks for more minor syntax errors. The compiler is responsible of keeping tack of the current require scope level. If the scope level at the end of compilation is not zero (lowest most scope level), this will emit and error.
