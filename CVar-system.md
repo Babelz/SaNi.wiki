@@ -17,6 +17,7 @@ Contains information about the cvar system of the engine.
 [keywords]: https://github.com/Babelz/SaNi/wiki/CVar-system#keywords
 [require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
+[compiler error handling]: 
 
 ## Files
 When the engine is started, the cvar system starts to look for *.cfg files inside
