@@ -78,7 +78,7 @@ The configuration language supports two keywords. These are:
 This keyword was removed, since all the cvar variables live in global scope.
 
 ## Require
-Require keyword is used to give variables a set or rules. These rules are basic conditionals.
+Require keyword is used to give variables a set of rules. These rules are basic conditionals.
 Declarations surrounded by a require block can't be modified unless the condition returns true.
 User can chain many conditionals using the and (&&) operator and the or (||) operators.
 
