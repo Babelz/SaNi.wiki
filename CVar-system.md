@@ -130,4 +130,4 @@ require
 No string quotes are needed. Everything inside the parenthesis will be treated as a string. 
 
 ## Compiler error handling
-The compiler has 3 layers where it looks for errors. The tokenizer looks for basic syntax errors, while the parser looks for more minor syntax errors. The compiler is responsible of keeping tack of the current require scope level. If the scope level at the end of compilation is not zero (lowest most scope level), this will emit and error.
+The compiler has 3 layers where it looks for errors. The tokenizer looks for major syntax errors, while the parser looks for more minor syntax errors. The compiler is responsible of keeping track of the current require scope level. If the scope level at the end of compilation is not zero (lowest most scope level), this will emit and error.
