@@ -22,7 +22,7 @@ Contains information about the cvar system of the engine.
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
 [include]:https://github.com/Babelz/SaNi/wiki/CVar-system#include
 [compilation steps]:https://github.com/Babelz/SaNi/wiki/CVar-system#compilation-steps
-[volatile]:
+[volatile]:https://github.com/Babelz/SaNi/wiki/CVar-system#volatile
 [compiler error handling]: https://github.com/Babelz/SaNi/wiki/CVar-system#compiler-error-handling
 
 ## Files
