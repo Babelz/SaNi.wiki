@@ -8,7 +8,9 @@ Contains information about the cvar system of the engine.
 * [Keywords][keywords]
 * [Require][require]
 * [Message][message]
+* [Include][include]
 * [Compiler error handling][compiler error handling]
+* [Compilation steps][compilationsteps]
 
 [files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
 [types]: https://github.com/Babelz/SaNi/wiki/CVar-system#types
@@ -17,6 +19,8 @@ Contains information about the cvar system of the engine.
 [keywords]: https://github.com/Babelz/SaNi/wiki/CVar-system#keywords
 [require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
+[include]:
+[compilationsteps]:
 [compiler error handling]: https://github.com/Babelz/SaNi/wiki/CVar-system#compiler-error-handling
 
 ## Files
@@ -52,6 +56,8 @@ You can declare variables inside configuration files as follows:
 my_custom_var 10
 ```
 
+Redeclaration of a variable will emit an error.
+
 Following rules apply for variable declarations:
 * Names can't contain white space
 * Second declaration of same variable will override the old value
@@ -73,9 +79,6 @@ my_32_fp      32.0f  // Another comment.
 The configuration language supports two keywords. These are:
 * require
 * message
-
-## Include
-This keyword was removed, since all the cvar variables live in global scope.
 
 ## Require
 Require keyword is used to give variables a set of rules. These rules are basic conditionals.
@@ -104,8 +107,7 @@ require
 
 require (my_var < 10) 
    // Re-declaration of my_var during the "compilation" time.
-   // This can be hazardous since the user can't access 
-   // my_var anymore.
+   // This causes an error as redeclarations are not allowed.
    my_var 11
 require
 
@@ -129,5 +131,22 @@ require
 
 No string quotes are needed. Everything inside the parenthesis will be treated as a string. 
 
+## Include
+Links a file to the calling file. Causes all the files contents to be copied to the 
+including file.
+
+```cpp
+include myvars.cfg // Causes myvars.cfg to be copied to this file.
+```
+
 ## Compiler error handling
 The compiler has 3 layers where it looks for errors. The tokenizer looks for major syntax errors, while the parser looks for more minor syntax errors. The compiler is responsible of keeping track of the current require scope level. If the scope level at the end of compilation is not zero (lowest most scope level), this will emit and error.
+
+## Compilation steps
+The compilation steps of a file are pretty simple and straightforward.
+
+First, the wanted file will loaded from the configuration folder.
+After this step, the linker will link all the files included in this file.
+After linkage, the file will be tokenized by the tokenizer. 
+
+After these processes the compiler will start compiling the tokens thus trying to emit given conditions and cvars.
