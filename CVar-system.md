@@ -133,7 +133,7 @@ No string quotes are needed. Everything inside the parenthesis will be treated a
 
 ## Include
 Links a file to the calling file. Causes all the files contents to be copied to the 
-including file.
+including file. Files can't be included inside require blocks.
 
 ```cpp
 include myvars.cfg // Causes myvars.cfg to be copied to this file.
