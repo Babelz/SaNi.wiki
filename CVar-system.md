@@ -19,7 +19,7 @@ Contains information about the cvar system of the engine.
 [keywords]: https://github.com/Babelz/SaNi/wiki/CVar-system#keywords
 [require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
-[include]:
+[include]:https://github.com/Babelz/SaNi/wiki/CVar-system#include
 [compilation steps]:https://github.com/Babelz/SaNi/wiki/CVar-system#compilation-steps
 [compiler error handling]: https://github.com/Babelz/SaNi/wiki/CVar-system#compiler-error-handling
 
