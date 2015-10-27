@@ -10,7 +10,7 @@ Contains information about the cvar system of the engine.
 * [Message][message]
 * [Include][include]
 * [Compiler error handling][compiler error handling]
-* [Compilation steps][compilationsteps]
+* [Compilation steps][compilation steps]
 
 [files]: https://github.com/Babelz/SaNi/wiki/CVar-system#files
 [types]: https://github.com/Babelz/SaNi/wiki/CVar-system#types
@@ -20,7 +20,7 @@ Contains information about the cvar system of the engine.
 [require]: https://github.com/Babelz/SaNi/wiki/CVar-system#require
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
 [include]:
-[compilationsteps]:
+[compilation steps]:https://github.com/Babelz/SaNi/wiki/CVar-system#compilation-steps
 [compiler error handling]: https://github.com/Babelz/SaNi/wiki/CVar-system#compiler-error-handling
 
 ## Files
