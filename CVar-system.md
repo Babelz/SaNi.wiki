@@ -9,6 +9,7 @@ Contains information about the cvar system of the engine.
 * [Require][require]
 * [Message][message]
 * [Include][include]
+* [Volatile][volatile]
 * [Compiler error handling][compiler error handling]
 * [Compilation steps][compilation steps]
 
@@ -21,6 +22,7 @@ Contains information about the cvar system of the engine.
 [message]: https://github.com/Babelz/SaNi/wiki/CVar-system#message
 [include]:https://github.com/Babelz/SaNi/wiki/CVar-system#include
 [compilation steps]:https://github.com/Babelz/SaNi/wiki/CVar-system#compilation-steps
+[volatile]:
 [compiler error handling]: https://github.com/Babelz/SaNi/wiki/CVar-system#compiler-error-handling
 
 ## Files
@@ -76,9 +78,11 @@ my_32_fp      32.0f  // Another comment.
 ```
 
 ## Keywords
-The configuration language supports two keywords. These are:
+The configuration language supports two few keywords. These are:
 * require
 * message
+* include
+* volatile
 
 ## Require
 Require keyword is used to give variables a set of rules. These rules are basic conditionals.
@@ -137,6 +141,23 @@ including file. Files can't be included inside require blocks.
 
 ```cpp
 include myvars.cfg // Causes myvars.cfg to be copied to this file.
+```
+
+## Volatile
+The volatile keyword can be applied to variable declarations. This keyword causes the variables
+state to be synced with the file it was loaded from when the system is being shut down.
+
+For example:
+```cpp
+volatile a 10 // Synced variable.
+b 10          // Not synced variable.
+```
+
+Now let's say that the variable "a" gets changed to 20 at run time and variable "b" gets changed to 20,
+the system will sync all volatile variables to the file and the file would look like this: 
+```cpp
+volatile a 20 // Synced variable.
+b 10          // Not synced variable.
 ```
 
 ## Compiler error handling
