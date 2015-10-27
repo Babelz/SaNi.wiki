@@ -29,9 +29,9 @@ the engines "configuration" folder, this folder is located in the root of the en
 User can create folder inside the configuration folder and put .cfg files inside them, 
 the system will find them with no problems. 
 
-The engine will look for engine.cfg first, that contains the engines startup configuration.
-After that, autoexec.cfg will be looked up, this file can contain game specific configuration data.
-After these files are found, it will start looking for other .cfg files.
+The engine will look for main.cfg first, that contains the engines startup configuration.
+If the main.cfg is not found, a default configuration will be loaded. After this user
+can start loading hes own files trough the game console.
 
 ## Types
 The configuration system supports the following types:
